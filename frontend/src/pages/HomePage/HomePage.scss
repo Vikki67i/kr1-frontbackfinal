@@ -1,0 +1,252 @@
+$rose: #e91e8c;
+$roseDark: #c0166f;
+$rosePale: #fff0f6;
+$roseLight: #ffd6eb;
+$cream: #fff5f7;
+$text: #2d1b2e;
+$textMuted: #8b6b7a;
+$white: #ffffff;
+$shadow: rgba(233, 30, 140, 0.12);
+$shadowDark: rgba(50, 10, 30, 0.18);
+
+.page { min-height: 100vh; display: flex; flex-direction: column; background: $cream; }
+
+// Header
+.header {
+  background: $white;
+  border-bottom: 2px solid $roseLight;
+  &__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  &__logo { display: flex; align-items: center; gap: 14px; }
+  &__icon { font-size: 36px; }
+  &__title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: $rose;
+  }
+  &__sub { font-size: 12px; color: $textMuted; margin-top: 2px; }
+}
+
+.addBtn {
+  background: linear-gradient(135deg, $rose, $roseDark);
+  color: $white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 16px $shadow;
+  transition: all 0.25s;
+  &:hover { transform: translateY(-2px); box-shadow: 0 6px 20px $shadow; }
+}
+
+// Hero
+.hero {
+  background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 50%, #ffd6eb 100%);
+  padding: 40px 0;
+  text-align: center;
+  &__inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  &__title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: $roseDark;
+    margin-bottom: 8px;
+  }
+  &__sub { font-size: 16px; color: $textMuted; }
+}
+
+// Main
+.main { flex: 1; padding: 40px 0; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+// Grid
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+// Card
+.card {
+  background: $white;
+  border-radius: 20px;
+  padding: 24px;
+  border: 1px solid $roseLight;
+  box-shadow: 0 2px 12px $shadow;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  &:hover { transform: translateY(-4px); box-shadow: 0 8px 24px $shadow; }
+
+  &__top { display: flex; align-items: center; justify-content: space-between; }
+  &__emoji { font-size: 32px; }
+  &__badges { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  &__cat {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: $rosePale;
+    color: $rose;
+    font-weight: 600;
+    border: 1px solid $roseLight;
+  }
+  &__rating { font-size: 13px; color: #f59e0b; font-weight: 700; }
+  &__brand { font-size: 12px; color: $textMuted; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+  &__name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: $text;
+    line-height: 1.3;
+  }
+  &__desc { font-size: 13px; color: $textMuted; line-height: 1.6; flex: 1; }
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid $roseLight;
+  }
+  &__price { font-size: 20px; font-weight: 800; color: $rose; }
+  &__stock { font-size: 12px; color: $textMuted; }
+  &__actions { display: flex; gap: 8px; }
+}
+
+.cardBtn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 12px;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  &--edit {
+    background: $rosePale;
+    color: $rose;
+    border: 1px solid $roseLight;
+    &:hover { background: $roseLight; }
+  }
+  &--delete {
+    background: #fff0f0;
+    color: #e53e3e;
+    border: 1px solid #fecaca;
+    &:hover { background: #fee2e2; }
+  }
+}
+
+.empty {
+  padding: 80px 20px;
+  text-align: center;
+  background: $white;
+  border-radius: 20px;
+  border: 2px dashed $roseLight;
+  color: $textMuted;
+  font-size: 18px;
+}
+
+// Footer
+.footer {
+  background: $text;
+  color: rgba(255,255,255,0.7);
+  padding: 20px 0;
+  &__inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; text-align: center; font-size: 14px; }
+}
+
+
+// Modal
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 27, 46, 0.65);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 1000;
+}
+
+.modal {
+  width: 100%;
+  max-width: 500px;
+  background: $white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px $shadowDark;
+
+  &__header {
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid $roseLight;
+  }
+  &__icon { font-size: 28px; }
+  &__title {
+    flex: 1;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: $roseDark;
+    margin: 0;
+  }
+  &__close {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid $roseLight;
+    background: $white;
+    color: $textMuted;
+    cursor: pointer;
+    font-size: 16px;
+    &:hover { background: $rosePale; color: $rose; }
+  }
+  &__form { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  &__footer { display: flex; gap: 10px; justify-content: flex-end; margin-top: 6px; }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  &__label { font-size: 13px; font-weight: 600; color: $text; }
+  &__input {
+    padding: 11px 14px;
+    border: 2px solid $roseLight;
+    border-radius: 12px;
+    font-size: 14px;
+    color: $text;
+    transition: border-color 0.2s;
+    &:focus { outline: none; border-color: $rose; }
+    &::placeholder { color: #c9a0b0; }
+  }
+}
+
+.modalBtn {
+  padding: 11px 24px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  &--cancel { background: #f3f4f6; color: $textMuted; &:hover { background: #e5e7eb; } }
+  &--submit {
+    background: linear-gradient(135deg, $rose, $roseDark);
+    color: $white;
+    box-shadow: 0 4px 12px $shadow;
+    &:hover { transform: translateY(-1px); box-shadow: 0 6px 16px $shadow; }
+  }
+}
